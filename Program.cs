@@ -1,132 +1,140 @@
-﻿// SAALARIOS
-using System.ComponentModel;
+﻿using System;
 
-class Program
+class GimnasioSolidarista
 {
+    // Este vector tiene 5 elementos, y cada uno representa un tipo de membresía que ofrece el gimnasio.
+    static string[] membresias = { "Mensual", "Trimestral", "Anual", "Premium", "Estudiantil" };
 
+    // Matriz de transacciones: fila x 3 columnas (índice membresía, monto, estado)
+    static int[,] transacciones = new int[10, 3]; // Máximo 10 transacciones
+    static int contadorTransacciones = 0;
 
-    static int cantOperarios = 0, cantTecnicos = 0, cantProfesionales = 0;
-    static double acumOperarios = 0, acumTecnicos = 0, acumProfesionales = 0;
-    
-    // Defino variables
-
-    static void Main(string[] args)
+    static void Main()
     {
-        
-      
-        string continuar = "si";
+        int opcion;
 
-        while (continuar.ToUpper() == "SI")
+        do                          // menu principal
         {
-            // Datos
-            Console.Write("Ingrese número de cédula: ");
-            string cedula = Console.ReadLine();
+            Console.Clear();
+            Console.WriteLine("***Bienvenidos al Gimnasio Solidarista***");
+            Console.WriteLine("1. Ver tipos de membresías");
+            Console.WriteLine("2. Registrar membresía");
+            Console.WriteLine("3. Ver transacciones");
+            Console.WriteLine("4. Cambiar estado de la membresía");
+            Console.WriteLine("0. Salir");
+            Console.Write("Seleccione una opción: ");
+            opcion = int.Parse(Console.ReadLine());
 
-            Console.Write("Ingrese nombre del empleado: ");
-            string nombre = Console.ReadLine();
-
-            Console.Write("Ingrese tipo de empleado (1-Operario, 2-Técnico, 3-Profesional): ");
-            int tipoEmpleado = int.Parse(Console.ReadLine());
-
-            Console.Write("Ingrese cantidad de horas laboradas: ");
-            double horas = double.Parse(Console.ReadLine());
-
-            Console.Write("Ingrese salario por hora: ");
-            double salarioHora = double.Parse(Console.ReadLine());
-
-
-            // Cálculos
-            double Ordinario = CalcularsalarioOrdinario(horas, salarioHora);
-            double aumento = CalcularAumento(tipoEmpleado, Ordinario);
-            double salarioBruto = Ordinario + aumento;
-            double deduccion = salarioBruto * 0.0917;
-            double salarioNeto = salarioBruto - deduccion;
-
-            // Salida por empleado
-            Console.WriteLine("\n--- Datos del empleado ---");
-            Console.WriteLine("Cédula: " + cedula);
-            Console.WriteLine("Nombre: " + nombre);
-            Console.WriteLine("Tipo Empleado: " + (tipoEmpleado == 1 ? "Operario" : tipoEmpleado == 2 ? "Técnico" : "Profesional"));
-            Console.WriteLine("Salario por Hora: " + salarioHora);
-            Console.WriteLine("Cantidad de Horas: " + horas);
-            Console.WriteLine("Salario Ordinario: " + Ordinario);
-            Console.WriteLine("Aumento: " + aumento);
-            Console.WriteLine("Salario Bruto: " + salarioBruto);
-            Console.WriteLine("Deducción CCSS: " + deduccion);
-            Console.WriteLine("Salario Neto: " + salarioNeto);
-            Console.WriteLine("---------------------------\n");
-
-            // Recoopilacion de datos
-            if (tipoEmpleado == 1)
-            {   
-                cantOperarios++;
-                acumOperarios += salarioNeto;
-            }
-            else if (tipoEmpleado == 2)
+            switch (opcion)  // switch para las opciones del menu
             {
-                cantTecnicos++;
-                acumTecnicos += salarioNeto;
+                case 1: MostrarMembresias(); break;
+                case 2: RegistrarTransaccion(); break;
+                case 3: VerTransacciones(); break;
+                case 4: CambiarEstado(); break;
+                case 0:
+                    Console.WriteLine("\n*****Gracias por preferirnos GYMSOL****");
+                    break;
+                default:
+                    Console.WriteLine("Opción inválida."); break;
             }
-            else if (tipoEmpleado == 3)
-            {
-                cantProfesionales++;
-                acumProfesionales += salarioNeto;
-            }
 
-            // Continuar o salir
-            Console.Write("¿Desea registrar otro empleado? (SI/NO o si/no): ");
-            continuar = Console.ReadLine();
-        }
+            Console.WriteLine("\nPresione una tecla para continuar...");
+            Console.ReadKey();
 
-        Reporte_final();
-
-
+        } while (opcion != 0); // fin del do
     }
-        static void Reporte_final()
-        {
-        // Reporte final
-        Console.WriteLine("\n===== DATOS RCAUDADOS =====");
 
-        Console.WriteLine("Cantidad Empleados Operarios: " + cantOperarios);
-        Console.WriteLine("Acumulado Salario Neto Operarios: " + acumOperarios);
-        Console.WriteLine("Promedio Salario Neto Operarios: " + (cantOperarios > 0 ? acumOperarios / cantOperarios : 0));
-
-        Console.WriteLine("Cantidad Empleados Técnicos: " + cantTecnicos);
-        Console.WriteLine("Acumulado Salario Neto Técnicos: " + acumTecnicos);
-        Console.WriteLine("Promedio Salario Neto Técnicos: " + (cantTecnicos > 0 ? acumTecnicos / cantTecnicos : 0));
-
-        Console.WriteLine("Cantidad Empleados Profesionales: " + cantProfesionales);
-        Console.WriteLine("Acumulado Salario Neto Profesionales: " + acumProfesionales);
-        Console.WriteLine("Promedio Salario Neto Profesionales: " + (cantProfesionales > 0 ? acumProfesionales / cantProfesionales : 0));
-
-        Console.WriteLine(" -------FIN--------\n");
-         }
-
-
-    static double CalcularAumento(int tipoEmpleado, double salarioOrdinario)
+    static void MostrarMembresias()  // funcion para mostrar las membresias
     {
-        switch (tipoEmpleado)
+        Console.WriteLine("\n--- Tipos de membresías ---");
+        for (int i = 0; i < membresias.Length; i++)
         {
-            case 1: return salarioOrdinario * 0.15; // Operario
-            case 2: return salarioOrdinario * 0.10; // Técnico
-            case 3: return salarioOrdinario * 0.05; // Profesional
-            default:
-                Console.WriteLine("Tipo de empleado inválido.");
-
-                return 0;
+            Console.WriteLine($"{i}. {membresias[i]}");
         }
     }
-    
-    static double CalcularsalarioOrdinario(double horas, double salarioHora)
-    {
-        double salarioOrdinario = horas * salarioHora;
-        return salarioOrdinario;
 
+    static void RegistrarTransaccion() // funcion para registrar la transaccion
+    {
+        if (contadorTransacciones >= 10)
+        {
+            Console.WriteLine("Se ha alcanzado el límite de transacciones.");
+            return;
+        }
+
+        MostrarMembresias();
+        Console.Write("\nIngrese el tipo de membresía que desea adquirir: ");
+        int indice = int.Parse(Console.ReadLine());
+
+        if (indice < 0 || indice >= membresias.Length)
+        {
+            Console.WriteLine("Índice inválido.");
+            return;
+        }
+
+        Console.Write("Digite la cantidad de membresias que desea (1memb p/persona): ");
+        int cant = int.Parse(Console.ReadLine());
+
+        transacciones[contadorTransacciones, 0] = indice;
+        transacciones[contadorTransacciones, 1] = cant;
+        transacciones[contadorTransacciones, 2] = 1; // Estado activo por defecto
+
+        contadorTransacciones++;
+        Console.WriteLine("Transacción registrada exitosamente.");
+    }
+
+    static void VerTransacciones() // funcion para ver las transacciones
+    {
+        Console.WriteLine("\n--- Resumen de tu membresia ---");
+        for (int i = 0; i < contadorTransacciones; i++)
+        {
+            int indice = transacciones[i, 0];
+            int cant = transacciones[i, 1];
+            int estado = transacciones[i, 2];
+            string estadoTexto = EstadoTexto(estado);
+
+            Console.WriteLine($"{i}Membresía: {membresias[indice]}, Cantidad: {cant}, Estado: {estadoTexto} ");
+        }
+    }
+
+    static void CambiarEstado()    // funcion para cambiar el estado de la membresia
+    {
+        VerTransacciones();
+        Console.Write("\nDigite 0 para modificar su membresia: ");
+        int trans = int.Parse(Console.ReadLine());
+
+        if (trans < 0 || trans >= contadorTransacciones)
+        {
+            Console.WriteLine("Transacción no encontrada.");
+            return;
+        }
+
+        Console.WriteLine("Estados disponibles: 0 = Activo, 1 = Inactivo, 2 = Finalizado");
+        Console.Write("Nuevo estado: ");
+        int nuevoEstado = int.Parse(Console.ReadLine());
+
+        if (nuevoEstado < 0 || nuevoEstado > 2)
+        {
+            Console.WriteLine("Estado inválido.");
+            return;
+        }
+
+        transacciones[trans, 2] = nuevoEstado;
+        Console.WriteLine("Estado actualizado correctamente.");
+    }
+
+    static string EstadoTexto(int estado)
+    {
+        switch (estado)
+        {
+            case 0: return "Activo";
+            case 1: return "Inactivo";
+            case 2: return "finalizado";
+            default: return "Desconocido";
+        }
     }
 }
-    
 
 
-    
-    
-    
+//Una matriz o un vector creo que son suficientes en lugar de una lista 
+//o una clase porque  el caso no requiere de una colección de datos mayor ni tampoco
+//mucha memoria y rendimiento, es decir es un programa sencillo.
